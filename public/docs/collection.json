@@ -1,0 +1,220 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost"
+        }
+    ],
+    "info": {
+        "name": "Laravel",
+        "_postman_id": "fa708843-46f7-4690-9bd0-cbd52bc27cf4",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "POST api\/brief",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/brief",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/brief"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "date",
+                                    "value": "2025-02-18T17:28:25",
+                                    "type": "text",
+                                    "description": "Must be a valid date."
+                                },
+                                {
+                                    "key": "client_type",
+                                    "value": "new",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "client_name",
+                                    "value": "pldv",
+                                    "type": "text",
+                                    "description": "Must not be greater than 255 characters."
+                                },
+                                {
+                                    "key": "company_name",
+                                    "value": "fhktgdpab",
+                                    "type": "text",
+                                    "description": "Must not be greater than 255 characters."
+                                },
+                                {
+                                    "key": "phone",
+                                    "value": "zaileml",
+                                    "type": "text",
+                                    "description": "Must not be greater than 15 characters."
+                                },
+                                {
+                                    "key": "email",
+                                    "value": "francesca.rogahn@example.com",
+                                    "type": "text",
+                                    "description": "Must be a valid email address."
+                                },
+                                {
+                                    "key": "website_url",
+                                    "value": "http:\/\/www.mann.biz\/et-reiciendis-sit-quae-sed-minus-vitae-fugiat",
+                                    "type": "text",
+                                    "description": "Must be a valid URL."
+                                },
+                                {
+                                    "key": "company_work",
+                                    "value": "nisi",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "company_brief",
+                                    "value": "quia",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "project_name",
+                                    "value": "ngvulzkoajygn",
+                                    "type": "text",
+                                    "description": "Must not be greater than 255 characters."
+                                },
+                                {
+                                    "key": "project_type",
+                                    "value": "ymkdyihomss",
+                                    "type": "text",
+                                    "description": "Must not be greater than 255 characters."
+                                },
+                                {
+                                    "key": "about_project",
+                                    "value": "aliquid",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "logo_type",
+                                    "value": "compoanion",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "colors_favorite",
+                                    "value": "consequatur",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "for_who",
+                                    "value": "YOUTH",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "special_audience",
+                                    "value": "repellat",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "kind_logo",
+                                    "value": "QUALITY",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "special_idea",
+                                    "value": "maxime",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "final_deadline",
+                                    "value": "2025-02-18T17:28:25",
+                                    "type": "text",
+                                    "description": "Must be a valid date."
+                                },
+                                {
+                                    "key": "path_logo",
+                                    "src": [],
+                                    "type": "file"
+                                },
+                                {
+                                    "key": "path_logo1",
+                                    "src": [],
+                                    "type": "file"
+                                },
+                                {
+                                    "key": "path_logo2",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST api\/Message",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/Message",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/Message"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"lquelqslqbeie\",\"email\":\"conn.celia@example.com\",\"subject\":\"najhxzrguueqtxrcs\",\"message\":\"quam\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "noauth"
+    }
+}

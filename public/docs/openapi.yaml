@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: Laravel
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+paths:
+  /api/brief:
+    post:
+      summary: ''
+      operationId: postApiBrief
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2025-02-18T17:28:25'
+                  nullable: false
+                client_type:
+                  type: string
+                  description: ''
+                  example: new
+                  nullable: false
+                  enum:
+                    - new
+                    - curret
+                client_name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: pldv
+                  nullable: false
+                company_name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: fhktgdpab
+                  nullable: false
+                phone:
+                  type: string
+                  description: 'Must not be greater than 15 characters.'
+                  example: zaileml
+                  nullable: false
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: francesca.rogahn@example.com
+                  nullable: false
+                website_url:
+                  type: string
+                  description: 'Must be a valid URL.'
+                  example: 'http://www.mann.biz/et-reiciendis-sit-quae-sed-minus-vitae-fugiat'
+                  nullable: false
+                company_work:
+                  type: string
+                  description: ''
+                  example: nisi
+                  nullable: false
+                company_brief:
+                  type: string
+                  description: ''
+                  example: quia
+                  nullable: false
+                project_name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: ngvulzkoajygn
+                  nullable: false
+                project_type:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: ymkdyihomss
+                  nullable: false
+                about_project:
+                  type: string
+                  description: ''
+                  example: aliquid
+                  nullable: false
+                logo_type:
+                  type: string
+                  description: ''
+                  example: compoanion
+                  nullable: false
+                  enum:
+                    - iconic
+                    - typeface
+                    - letter
+                    - compoanion
+                    - characters
+                    - arabic_calligraphy
+                path_logo:
+                  type: string
+                  format: binary
+                  description: 'Must be a file.'
+                  nullable: true
+                path_logo1:
+                  type: string
+                  format: binary
+                  description: 'Must be a file.'
+                  nullable: true
+                path_logo2:
+                  type: string
+                  format: binary
+                  description: 'Must be a file.'
+                  nullable: true
+                colors_favorite:
+                  type: string
+                  description: ''
+                  example: consequatur
+                  nullable: false
+                for_who:
+                  type: string
+                  description: ''
+                  example: YOUTH
+                  nullable: false
+                  enum:
+                    - MEN
+                    - KIDS
+                    - YOUTH
+                    - WOMEN
+                    - All
+                special_audience:
+                  type: string
+                  description: ''
+                  example: repellat
+                  nullable: true
+                kind_logo:
+                  type: string
+                  description: ''
+                  example: QUALITY
+                  nullable: false
+                  enum:
+                    - FUN
+                    - ADVENTURE
+                    - CONSISTENCY
+                    - POWER
+                    - QUALITY
+                special_idea:
+                  type: string
+                  description: ''
+                  example: maxime
+                  nullable: true
+                final_deadline:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2025-02-18T17:28:25'
+                  nullable: false
+              required:
+                - date
+                - client_type
+                - client_name
+                - company_name
+                - phone
+                - email
+                - website_url
+                - company_work
+                - company_brief
+                - project_name
+                - project_type
+                - about_project
+                - logo_type
+                - colors_favorite
+                - for_who
+                - kind_logo
+                - final_deadline
+      security: []
+  /api/Message:
+    post:
+      summary: ''
+      operationId: postApiMessage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: lquelqslqbeie
+                  nullable: false
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: conn.celia@example.com
+                  nullable: false
+                subject:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: najhxzrguueqtxrcs
+                  nullable: false
+                message:
+                  type: string
+                  description: ''
+                  example: quam
+                  nullable: false
+              required:
+                - name
+                - email
+                - subject
+                - message
+      security: []
+tags:
+  -
+    name: Endpoints
+    description: ''
