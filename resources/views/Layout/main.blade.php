@@ -289,7 +289,7 @@
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('brief.index') }}">
+                                        <a href="{{ route('briefs.index') }}">
                                             <span class="sub-item" style="color:#fff">Briefs</span>
 
                                         </a>

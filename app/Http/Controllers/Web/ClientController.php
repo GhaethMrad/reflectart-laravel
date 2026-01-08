@@ -6,10 +6,17 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Client;
 use Illuminate\Support\Str;
+use App\Http\Requests\StoreClientRequest;
+use App\Http\Requests\UpdateClientRequest;
+use Illuminate\Support\Facades\Storage;
 
 
 class ClientController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Client::class, 'client');
+    }
     public function index()
     {
         $clients = Client::orderBy('created_at', 'desc')->get();
@@ -18,33 +25,24 @@ class ClientController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Client::class);
         return view('tables.Clients.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreClientRequest $request)
     {
+        $this->authorize('create', Client::class);
 
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'image_path' => 'required',
-        ], [
-            'image.required' => 'The image field is required.',
-            'image.image' => 'Please upload a valid image file.',
+        $validated = $request->validated();
 
-
-        ]);
-
-
-        $slug = Str::slug($request->name, '-');
-
+        $slug = Str::slug($validated['name'], '-');
         $newImgName = uniqid() . '-' . $slug . '.' . $request->image_path->extension();
+
         $request->image_path->move(public_path('clients'), $newImgName);
 
-
         Client::create([
-            'name' => $request->input('name'),
+            'name' => $validated['name'],
             'image_path' => $newImgName,
-
         ]);
 
         return redirect()->route('clients.index')->with('success', 'Done Create');
@@ -62,7 +60,16 @@ class ClientController extends Controller
                 return response()->json(['success' => false, 'message' => 'No Client selected.']);
             }
 
+            $clients = Client::whereIn('id', $messageIds)->get();
+
+            foreach ($clients as $client) {
+                if ($client->image_path && file_exists(public_path('clients/' . $client->image_path))) {
+                    unlink(public_path('clients/' . $client->image_path));
+                }
+            }
+
             Client::whereIn('id', $messageIds)->delete();
+
             return response()->json(['success' => true, 'message' => 'Client deleted successfully.']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error deleting Clients.']);

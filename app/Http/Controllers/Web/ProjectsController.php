@@ -5,9 +5,16 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreProjectRequest;
+use App\Http\Requests\UpdateProjectRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ProjectsController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Project::class, 'project');
+    }
     public function index(Request $request)
     {
         $query = $request->input('search'); 
@@ -23,16 +30,12 @@ class ProjectsController extends Controller
         return view('tables.projects.index', compact('projects', 'query'));
     }
 
-    public function show($id)
+    public function show(Project $project)
     {
-        $project = Project::with(['images' => function ($query) {
-            $query->orderBy('created_at', 'desc'); 
-        }])->findOrFail($id);
-    
-        if (!$project) {
-            return redirect()->route('projects.index', $id)->with('error', 'Project not found');
-        }
-    
+        $project->load(['images' => function ($query) {
+            $query->orderBy('created_at', 'desc');
+        }]);
+
         return view('tables.projects.show_images', compact('project'));
     }
     
@@ -40,19 +43,19 @@ class ProjectsController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Project::class);
         return view('tables.projects.create');
     }
 
 
-    public function store(Request $request)
+    public function store(StoreProjectRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255|unique:projects,title',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-        ]);
+        $this->authorize('create', Project::class);
+
+        $validated = $request->validated();
 
         $project = Project::create([
-            'title' => $request->title,
+            'title' => $validated['title'],
         ]);
 
         if ($request->hasFile('images')) {
@@ -67,28 +70,19 @@ class ProjectsController extends Controller
         return redirect()->route('projects.index')->with('success', 'Added Successfuly');
     }
 
-    public function destroy($id)
+    public function destroy(Project $project)
     {
-        $project = Project::find($id);
-
-        if (!$project) {
-            return redirect()->route('projects.index')->with('error', 'Tho projects not found ');
-        }
+        $this->authorize('delete', $project);
 
         foreach ($project->images as $image) {
-            if (file_exists(storage_path('app/public/' . $image->path))) {
-                unlink(storage_path('app/public/' . $image->path));
+            if (Storage::disk('public')->exists($image->path)) {
+                Storage::disk('public')->delete($image->path);
             }
         }
 
-     
         $project->images()->delete();
-
-      
         $project->delete();
 
-
-        
         return redirect()->route('projects.index')->with('success', 'Deleted Successfuly');
     }
 

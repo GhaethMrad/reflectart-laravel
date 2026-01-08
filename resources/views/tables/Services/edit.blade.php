@@ -46,7 +46,9 @@
                 <input type="text" name="title" id="title"
                     class="form-control @error('title') is-invalid @enderror" placeholder="Enter service title"
                     value="{{ old('title', $service->title) }}">
-   
+                @error('title')
+                    <span class="text-danger small">{{ $message }}</span>
+                @enderror
             </div>
 
 
@@ -54,7 +56,9 @@
                 <label for="description" class="form-label"><b>Description</b></label>
                 <textarea name="description" id="description" rows="5"
                     class="form-control @error('description') is-invalid @enderror" placeholder="Enter a brief description">{{ old('description', $service->description) }}</textarea>
-         
+                @error('description')
+                    <span class="text-danger small">{{ $message }}</span>
+                @enderror
             </div>
 
             <div class="mb-3">
@@ -72,7 +76,9 @@
                 <label for="image" class="form-label"><b>Service Image</b></label>
                 <input type="file" name="image" id="image"
                     class="form-control @error('image') is-invalid @enderror"  >
-           
+                @error('image')
+                    <span class="text-danger small">{{ $message }}</span>
+                @enderror
             </div>
             <button type="submit" class="btn btn-primary"> Update Service </button>
 

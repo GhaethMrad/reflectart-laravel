@@ -33,62 +33,36 @@ Route::controller(InformationController::class)->group(function () {
 });
 
 
-Route::controller(ServicesController::class)->group(function () {
-    Route::get('/Services', 'index')->name('services.index');
-    Route::get('/Services/create', 'create')->name('services.create');
-    Route::post('/Services', 'store')->name('services.store');
-    Route::get('/Services/{id}/edit', 'edit')->name('services.edit');
-    Route::patch('/Services/{id}', 'update')->name('services.update');
-});
+Route::resource('services', ServicesController::class)->except(['show','destroy']);
 
 
 
 Route::controller(CategoriesController::class)->group(function () {
-    Route::get('/Categories', 'index')->name('categories.index');
-    Route::get('/Categories/create', 'create')->name('categories.create');
-    Route::post('/Categories', 'store')->name('categories.store');
-    Route::get('/Categories/{id}/edit', 'edit')->name('categories.edit');
-    Route::patch('/Categories/{id}', 'update')->name('categories.update');
-    Route::delete('/Categories/{id}', 'destroy')->name('categories.destroy');
+    // legacy grouped routes replaced by resource route below
 });
 
-
-Route::controller(ProjectsController::class)->group(function () {
-    Route::get('/Projects', 'index')->name('projects.index');
-    Route::get('/projects/{id}',  'show')->name('projects.show');
-    Route::get('/Projects/create', 'create')->name('projects.create');
-    Route::post('/Projects', 'store')->name('projects.store');
-    Route::delete('projects/{id}', 'destroy')->name('projects.destroy');
-});
+Route::resource('categories', CategoriesController::class)->except(['show']);
 
 
-Route::controller(ImageController::class)->group(function () {
-    Route::get('/projects/{id}/images/create',  'create')->name('images.create');
-    Route::delete('/projects/images/{image}',  'destroy')->name('images.destroy');
-    Route::post('/projects/{id}/images', 'store')->name('images.store');
-});
+Route::resource('projects', ProjectsController::class)->except(['edit', 'update']);
 
 
-Route::controller(BriefController::class)->group(function () {
-    Route::get('/Brief', 'index')->name('brief.index');
-    Route::get('/Brief/{id}',  'show')->name('brief.show');
-    Route::get('/brief/{id}/export',  'exportPdf')->name('brief.export');
-    Route::get('/brief/{id}/pdf',  'exportPdf_Desinger')->name('brief_desinger.export');
-    Route::post('/briefs/delete',  'delete')->name('brief.delete');
-});
+Route::resource('projects.images', ImageController::class)->only(['create','store','destroy']);
+
+
+Route::resource('briefs', BriefController::class)->only(['index','show']);
+Route::get('briefs/{brief}/export', [BriefController::class, 'exportPdf'])->name('briefs.export');
+Route::get('briefs/{brief}/designer-export', [BriefController::class, 'exportPdf_Desinger'])->name('briefs.export_designer');
+Route::post('briefs/delete', [BriefController::class, 'delete'])->name('briefs.delete');
 
 
 Route::controller(MessageController::class)->group(function () {
-    Route::get('/messages',  'index')->name('messages.index');
-    Route::get('/brief/export',  'exportPdf')->name('messages.export');
-    Route::post('/messages/delete',  'destroy')->name('messages.destroy');
+    // legacy group replaced below
 });
 
+Route::resource('messages', MessageController::class)->only(['index']);
+Route::get('messages/export', [MessageController::class, 'exportPdf'])->name('messages.export');
+Route::post('messages/delete', [MessageController::class, 'destroy'])->name('messages.destroy');
 
 
-Route::controller(ClientController::class)->group(function () {
-    Route::get('/client', 'index')->name('clients.index');
-    Route::get('/client/create', 'create')->name('clients.create');
-    Route::post('/client', 'store')->name('clients.store');
-    Route::post('/client/delete', 'destroy')->name('clients.destroy');
-});
+Route::resource('clients', ClientController::class)->only(['index','create','store','destroy']);

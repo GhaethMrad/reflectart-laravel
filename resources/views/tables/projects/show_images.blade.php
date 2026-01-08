@@ -43,7 +43,7 @@
             <div class="d-flex align-items-center">
                 <h4 class="card-title" style="color: #fff">All Images In project { {{ $project->title }} }</h4>
                 <a class="btn btn-success  ms-auto" style="border-radius: 12px"
-                    href="{{ route('images.create', $project->id) }}">
+                    href="{{ route('projects.images.create', $project->id) }}">
                     <i class="fa fa-plus"></i>
                     Add Image
                 </a>
@@ -60,7 +60,7 @@
                             <div class="d-flex justify-content-between align-items-center">
 
                                 <!-- زر الحذف -->
-                                <form action="{{ route('images.destroy', $image) }}" method="POST" class="ms-auto">
+                                <form action="{{ route('projects.images.destroy', $image) }}" method="POST" class="ms-auto">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm" style="border-radius: 8px">

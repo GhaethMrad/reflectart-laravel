@@ -6,33 +6,28 @@ use App\Http\Controllers\Controller;
 use App\Models\Image;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreImageRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ImageController extends Controller
 {
-    public function create($id)
+    public function __construct()
     {
-        $project = Project::orderBy('created_at', 'desc')->find($id);
-    
-        if (!$project) {
-            return redirect()->back()->with('error', 'The project is not found.');
-        }
-    
+        $this->authorizeResource(Image::class, 'image');
+    }
+
+    public function create(Project $project)
+    {
+        $this->authorize('create', Image::class);
+
         return view('tables.projects.create_image', compact('project'));
     }
     
 
     
-    public function store(Request $request, $id)
+    public function store(StoreImageRequest $request, Project $project)
     {
-        $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg',
-        ]);
-
-        $project = Project::find($id);
-
-        if (!$project) {
-            return redirect()->back()->with('error', 'The project is not found');
-        }
+        $this->authorize('create', Image::class);
 
         $path = $request->file('image')->store('images', 'public');
 
@@ -40,14 +35,16 @@ class ImageController extends Controller
             'path' => $path,
         ]);
 
-        return redirect()->route('projects.show', $id )->with('success', 'added successfully');
+        return redirect()->route('projects.show', $project->id)->with('success', 'added successfully');
     }
 
 
     public function destroy(Image $image)
     {
-        if (file_exists(storage_path('app/public/' . $image->path))) {
-            unlink(storage_path('app/public/' . $image->path));
+        $this->authorize('delete', $image);
+
+        if (Storage::disk('public')->exists($image->path)) {
+            Storage::disk('public')->delete($image->path);
         }
 
         $image->delete();

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateCategoryRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() != null;
+    }
+
+    public function rules(): array
+    {
+        $categoryId = $this->route('category') ? $this->route('category')->id : null;
+
+        return [
+            'title' => 'required|string|max:255|unique:categories,title,' . $categoryId,
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+        ];
+    }
+}

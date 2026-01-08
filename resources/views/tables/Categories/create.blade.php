@@ -50,17 +50,21 @@
                     <!-- إدخال عنوان الصنف -->
                     <div class="mb-3">
                         <label for="title" class="form-label">Category Title</label>
-                        <input type="text" class="form-control" id="title" name="title"
-                            placeholder="Enter category title" required>
-
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title"
+                            placeholder="Enter category title" value="{{ old('title') }}" required>
+                        @error('title')
+                            <span class="text-danger small">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <!-- إدخال الصور -->
                     <div class="mb-3">
                         <label for="images" class="form-label">Upload Images (Maximum: 3)</label>
-                        <input type="file" class="form-control" id="images" name="images[]" multiple accept="image/*"
+                        <input type="file" class="form-control @error('images.*') is-invalid @enderror" id="images" name="images[]" multiple accept="image/*"
                             required>
-
+                        @error('images.*')
+                            <span class="text-danger small">{{ $message }}</span>
+                        @enderror
                     </div>
 
 

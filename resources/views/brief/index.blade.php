@@ -62,7 +62,7 @@
         }
 
         function deleteSelected(selectedBriefs) {
-            fetch("{{ route('brief.delete') }}", {
+            fetch("{{ route('briefs.delete') }}", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
@@ -150,7 +150,7 @@
             <li class="separator"><i class="bi bi-chevron-right"></i></li>
             <li class="nav-item"><a href="{{ route('home') }}">Home</a></li>
             <li class="separator"><i class="bi bi-chevron-right"></i></li>
-            <li class="nav-item"><a href="{{ route('brief.index') }}">Briefs</a></li>
+            <li class="nav-item"><a href="{{ route('briefs.index') }}">Briefs</a></li>
         </ul>
     </div>
 
@@ -206,7 +206,7 @@
                                         <td><a href="{{ $brief->website_url }}"
                                                 target="_blank">{{ $brief->website_url }}</a></td>
                                         <td>
-                                            <a href="{{ route('brief.show', $brief->id) }}" class="btn btn-info"
+                                            <a href="{{ route('briefs.show', $brief->id) }}" class="btn btn-info"
                                                 style="border-radius: 12px">View</a>
                                         </td>
                                     </tr>

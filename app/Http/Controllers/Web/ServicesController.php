@@ -7,9 +7,15 @@ use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Http\Requests\StoreServiceRequest;
+use App\Http\Requests\UpdateServiceRequest;
 
 class ServicesController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Service::class, 'service');
+    }
     public function index()
     {
         return view('tables.Services.index')->with('services', Service::all());
@@ -20,67 +26,52 @@ class ServicesController extends Controller
         return view('tables.Services.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreServiceRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        $this->authorize('create', Service::class);
 
+        $validated = $request->validated();
 
         $slug = Str::slug($validated['title'], '-');
         $newImgName = uniqid() . '-' . $slug . '.' . $request->image->extension();
 
-
         $imagePath = $request->file('image')->storeAs('images', $newImgName, 'public');
-
 
         Service::create([
             'title' => $validated['title'],
             'description' => $validated['description'],
-            'image_path' => $imagePath, 
+            'image_path' => $imagePath,
         ]);
 
         return redirect()->route('services.index')->with('success', 'Created Successfully');
     }
 
-    public function edit($id)
+    public function edit(Service $service)
     {
-        $service = Service::findOrFail($id);
         return view('tables.Services.edit', compact('service'));
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateServiceRequest $request, Service $service)
     {
-        $service = Service::findOrFail($id);
+        $this->authorize('update', $service);
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        $validated = $request->validated();
 
-      
         $service->update([
             'title' => $validated['title'],
             'description' => $validated['description'],
         ]);
 
-
         if ($request->hasFile('image')) {
             $slug = Str::slug($validated['title'], '-');
             $newImgName = uniqid() . '-' . $slug . '.' . $request->image->extension();
 
-   
             if ($service->image_path) {
                 Storage::disk('public')->delete($service->image_path);
             }
 
-
             $imagePath = $request->file('image')->storeAs('images', $newImgName, 'public');
 
-          
             $service->image_path = $imagePath;
             $service->save();
         }

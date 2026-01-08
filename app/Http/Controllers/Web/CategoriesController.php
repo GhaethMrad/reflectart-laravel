@@ -6,9 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 
 class CategoriesController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Category::class, 'category');
+    }
   
 
     public function index(Request $request)
@@ -30,29 +36,30 @@ class CategoriesController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Category::class);
         return view('tables.Categories.create');
     }
 
 
-    public function store(Request $request)
+    public function store(StoreCategoryRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255|unique:categories,title',
-            'images.*' => 'required|image|mimes:jpeg,png,jpg,gif,svg',
-        ]);
+        $this->authorize('create', Category::class);
 
+        $validated = $request->validated();
 
-        if (count($request->file('images')) > 3) {
+        $images = $request->file('images') ?? [];
+
+        if (count($images) > 3) {
             return redirect()->back()->with('error', 'You can not upload more 3 images ');
         }
 
-        if (count($request->file('images')) < 3) {
+        if (count($images) < 3) {
             return redirect()->back()->with('error', 'You can not upload less 3 images ');
         }
 
         $category = Category::create(['title' => $validated['title']]);
 
-        foreach ($request->file('images') as $image) {
+        foreach ($images as $image) {
             $path = $image->store('images', 'public');
             $category->images()->create(['path' => $path]);
         }
@@ -63,43 +70,32 @@ class CategoriesController extends Controller
 
 
 
-    public function edit($id)
+    public function edit(Category $category)
     {
-        $category = Category::findOrFail($id);
         return view('tables.Categories.edit', compact('category'));
     }
 
 
-    public function update(Request $request, $id)
+    public function update(UpdateCategoryRequest $request, Category $category)
     {
-   
-        $category = Category::findOrFail($id);
+        $this->authorize('update', $category);
 
+        $validated = $request->validated();
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255|unique:categories,title,' . $id,
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-        ]);
-
-  
         $category->update(['title' => $validated['title']]);
 
- 
         if ($request->hasFile('images')) {
             $newImages = $request->file('images');
 
-       
             if (count($newImages) !== 3) {
                 return redirect()->back()->with('error', 'You must upload exactly 3 images.');
             }
 
-     
             foreach ($category->images as $image) {
                 Storage::disk('public')->delete($image->path);
                 $image->delete();
             }
 
- 
             foreach ($newImages as $image) {
                 $path = $image->store('images', 'public');
                 $category->images()->create(['path' => $path]);
@@ -111,10 +107,9 @@ class CategoriesController extends Controller
 
 
 
-    public function destroy($id)
+    public function destroy(Category $category)
     {
-        $category = Category::findOrFail($id);
-   
+        $this->authorize('delete', $category);
 
         foreach ($category->images as $image) {
             Storage::disk('public')->delete($image->path);

@@ -127,7 +127,7 @@
              <div class="card" style="border-radius: 30px ">
                  <img src="{{ asset('assets_Dashboard/img/home/Frame 6.svg') }}" class="card-img-top" alt="Briefs">
                  <div class="card-body " style="text-align: center">
-                     <a href="{{ route('brief.index') }}" class="btn btn-custom"
+                     <a href="{{ route('briefs.index') }}" class="btn btn-custom"
                          style="color:#b5872c ; font-weight: 800">GO TO ALL BRIEFS</a>
                  </div>
              </div>
@@ -208,7 +208,7 @@
                  </div>
                  <div class="card-footer">
                      <div class="d-flex align-items-center">
-                         <a class="btn btn-link btn-round ms-auto" href="{{ route('brief.index') }}">
+                         <a class="btn btn-link btn-round ms-auto" href="{{ route('briefs.index') }}">
                              Show All Briefs
                          </a>
                      </div>

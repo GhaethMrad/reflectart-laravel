@@ -1,66 +1,381 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ReflectArt - Professional Portfolio & Project Management Platform
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>A modern, professional Laravel application for managing creative projects, services, and client portfolios.</strong>
 </p>
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📋 Table of Contents
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- [About](#about)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Professional Standards](#professional-standards)
+- [Installation](#installation)
+- [Running the Application](#running-the-application)
+- [API Documentation](#api-documentation)
+- [Project Structure](#project-structure)
+- [License](#license)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🎯 About
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**ReflectArt** is a comprehensive web application built with Laravel that enables creative professionals to:
+- Showcase their portfolio of projects and services
+- Manage client information and project briefs
+- Organize visual content through categories and images
+- Handle client communication through an integrated messaging system
+- Provide RESTful APIs for modern frontend applications
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+The application is built following **enterprise-level Laravel best practices**, ensuring scalability, maintainability, and security.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ✨ Features
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Core Features
+- **🎨 Project Management** - Create, edit, and manage creative projects with visual assets
+- **🔧 Service Management** - Define and organize offered services with descriptions
+- **📂 Category Organization** - Categorize projects and services with multiple images
+- **👥 Client Management** - Store and manage client information and relationships
+- **💼 Brief Management** - Handle detailed project briefs with comprehensive tracking
+- **💬 Messaging System** - Receive and manage client messages
+- **📸 Image Upload** - Secure image upload and management with storage optimization
 
-### Premium Partners
+### Professional Features
+- **🔐 Role-Based Access Control** - Policy-based authorization system
+- **✅ Form Validation** - Centralized validation with FormRequest classes
+- **📱 RESTful API** - Complete API endpoints with JSON responses
+- **🗄️ Database Seeding** - Pre-populated demo data for development
+- **🧪 Automated Testing** - Feature tests for critical functionality
+- **📚 API Documentation** - Scribe-generated API documentation
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## 🛠️ Technology Stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Component | Technology |
+|-----------|-----------|
+| **Backend Framework** | Laravel 11 |
+| **Database** | SQLite / MySQL |
+| **PHP Version** | 8.2+ |
+| **Frontend** | Blade Templates + Tailwind CSS |
+| **CSS Framework** | Tailwind CSS |
+| **Build Tool** | Vite |
+| **Package Manager** | Composer (PHP), NPM (JavaScript) |
+| **Testing** | PHPUnit |
+| **API Docs** | Scribe |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🏆 Professional Standards
 
-## Security Vulnerabilities
+This project implements industry best practices:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Architecture Patterns
+- ✅ **Resource Controllers** - RESTful routing for all resources
+- ✅ **Form Requests** - Centralized validation logic
+- ✅ **Policies** - Fine-grained authorization control
+- ✅ **Route Model Binding** - Automatic model injection
+- ✅ **Service Layer** - Business logic separation (where applicable)
 
-## License
+### Code Quality
+- ✅ **PSR-12 Compliance** - Standard PHP code style
+- ✅ **Type Hints** - Full PHP 8 type declarations
+- ✅ **Error Handling** - Proper exception management
+- ✅ **Input Validation** - Comprehensive data validation
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+For detailed standards documentation, see [PROFESSIONAL_STANDARDS.md](PROFESSIONAL_STANDARDS.md)
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+- **PHP** 8.2 or higher
+- **Composer** latest version
+- **Node.js** 18+ and NPM
+- **Git**
+
+### Step 1: Clone the Repository
+
+```bash
+git clone <repository-url>
+cd reflectart-laravel
+```
+
+### Step 2: Install Dependencies
+
+```bash
+# Install PHP dependencies
+composer install
+
+# Install JavaScript dependencies
+npm install
+```
+
+### Step 3: Environment Configuration
+
+```bash
+# Copy the example environment file
+cp .env.example .env
+
+# Generate application key
+php artisan key:generate
+```
+
+Update your `.env` file with your database and application settings:
+
+```env
+APP_NAME=ReflectArt
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=sqlite
+# Or use MySQL:
+# DB_CONNECTION=mysql
+# DB_HOST=localhost
+# DB_PORT=3306
+# DB_DATABASE=reflectart
+# DB_USERNAME=root
+# DB_PASSWORD=
+```
+
+### Step 4: Database Setup
+
+```bash
+# Run migrations
+php artisan migrate
+
+# Seed the database with sample data
+php artisan db:seed
+```
+
+---
+
+## 🚀 Running the Application
+
+### Development Server
+
+Open two terminals and run:
+
+**Terminal 1 - PHP Server:**
+```bash
+php artisan serve
+```
+The application will be available at `http://localhost:8000`
+
+**Terminal 2 - Frontend Build (Vite):**
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+# Build assets for production
+npm run build
+
+# Set appropriate environment variables
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test file
+php artisan test tests/Feature/ProjectsControllerTest.php
+
+# Run with coverage
+php artisan test --coverage
+```
+
+### Database Operations
+
+```bash
+# Run migrations only
+php artisan migrate
+
+# Rollback migrations
+php artisan migrate:rollback
+
+# Fresh database (warning: deletes all data)
+php artisan migrate:fresh --seed
+```
+
+---
+
+## 📚 API Documentation
+
+The API documentation is automatically generated and available at:
+
+```
+http://localhost:8000/docs
+```
+
+### API Endpoints Overview
+
+**Resources:**
+- `GET/POST /api/projects` - Projects list and creation
+- `GET/POST /api/services` - Services management
+- `GET/POST /api/categories` - Categories with images
+- `POST /api/briefs` - Submit project briefs
+- `POST /api/messages` - Send messages
+
+**Authentication:**
+The API uses Sanctum for API token authentication. Include the token in headers:
+```
+Authorization: Bearer YOUR_TOKEN_HERE
+```
+
+---
+
+## 📁 Project Structure
+
+```
+reflectart-laravel/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Web/              # Web application controllers
+│   │   │   ├── Api/              # API controllers
+│   │   │   └── Controller.php     # Base controller
+│   │   ├── Requests/             # Form Request validation classes
+│   │   ├── Middleware/           # Custom middleware
+│   │   └── Resources/            # API resources
+│   ├── Models/                   # Eloquent models
+│   ├── Policies/                 # Authorization policies
+│   └── Providers/                # Service providers
+├── database/
+│   ├── migrations/               # Database migrations
+│   ├── seeders/                  # Database seeders
+│   └── factories/                # Model factories for testing
+├── resources/
+│   ├── views/                    # Blade template files
+│   ├── css/                      # Stylesheets
+│   └── js/                       # JavaScript files
+├── routes/
+│   ├── web.php                   # Web application routes
+│   ├── api.php                   # API routes
+│   └── console.php               # Artisan commands
+├── storage/                      # Application storage (uploads, logs)
+├── tests/                        # Test files
+├── public/                       # Public assets
+└── config/                       # Configuration files
+```
+
+---
+
+## 🔑 Key Components
+
+### Controllers
+- **Web Controllers** - Handle web application requests with view rendering
+- **API Controllers** - Handle API requests with JSON responses
+- Base controller includes authorization and validation traits
+
+### Models
+- `User`, `Project`, `Service`, `Category`, `Client`, `Image`, `Brief`, `Message`, `Information`
+- Each model includes relationships and attribute casting
+
+### Policies
+- Fine-grained authorization for each resource
+- Methods: `viewAny()`, `view()`, `create()`, `update()`, `delete()`
+
+### Form Requests
+- Centralized validation rules
+- Custom error messages
+- Input sanitization
+
+---
+
+## 🔒 Security
+
+- **CSRF Protection** - Enabled on all forms
+- **SQL Injection** - Protected through Eloquent ORM
+- **XSS Protection** - Output escaping in Blade templates
+- **Password Hashing** - Using bcrypt
+- **Authorization** - Policy-based access control
+- **File Upload Security** - Validated file types and size limits
+
+---
+
+## 🧪 Testing
+
+The project includes comprehensive feature tests:
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test suite
+php artisan test tests/Feature/
+
+# Generate coverage report
+php artisan test --coverage
+```
+
+---
+
+## 📝 Environment Variables
+
+Key environment variables to configure:
+
+```env
+APP_NAME=ReflectArt
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=sqlite
+DB_DATABASE=database.sqlite
+
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=noreply@reflectart.local
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these guidelines:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is open-source software licensed under the [MIT license](LICENSE).
+
+---
+
+## 🆘 Support
+
+For issues or questions:
+- Check existing issues on GitHub
+- Review [PROFESSIONAL_STANDARDS.md](PROFESSIONAL_STANDARDS.md) for architecture details
+- Check Laravel documentation: https://laravel.com/docs
+
+---
+
+## 📞 Contact & Credits
+
+Built with professional Laravel standards and best practices.
+
+**Last Updated:** January 2026
+
+---
+
+**Happy Coding! 🚀**

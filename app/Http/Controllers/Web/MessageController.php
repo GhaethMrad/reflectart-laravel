@@ -6,11 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Mpdf\Mpdf;
-
+use App\Http\Requests\DeleteMessagesRequest;
 
 
 class MessageController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Message::class, 'message');
+    }
+
     public function index()
     {
         $messages = Message::orderBy('created_at', 'desc')->get();
@@ -28,6 +33,8 @@ class MessageController extends Controller
 
     public function exportPdf()
     {
+        $this->authorize('export', Message::class);
+
         $messages = Message::get();
 
         $mpdf = new Mpdf([
@@ -36,7 +43,6 @@ class MessageController extends Controller
             'format' => 'A4',
             'orientation' => 'P'
         ]);
-
 
         $html = view('tables.message.pdf', compact('messages'))->render();
 
@@ -47,8 +53,10 @@ class MessageController extends Controller
 
 
 
-    public function destroy(Request $request)
+    public function destroy(DeleteMessagesRequest $request)
     {
+        $this->authorize('bulkDelete', Message::class);
+
         try {
             $messageIds = $request->input('message_ids', []);
 

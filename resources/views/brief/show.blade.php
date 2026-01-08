@@ -25,13 +25,13 @@
                 <i class="bi bi-chevron-right"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('brief.index') }}">Briefs</a>
+                <a href="{{ route('briefs.index') }}">Briefs</a>
             </li>
             <li class="separator">
                 <i class="bi bi-chevron-right"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('brief.show', $brief->id) }}">Brief {{ $brief->email }}</a>
+                <a href="{{ route('briefs.show', $brief->id) }}">Brief {{ $brief->email }}</a>
             </li>
 
         </ul>
@@ -43,12 +43,12 @@
 
             <div class="d-flex justify-content-between align-items-center">
                 <a class="btn " style="color: #222224; background-color: #b5872c; border-radius: 12px"
-                    href="{{ route('brief.export', $brief->id) }}">
+                    href="{{ route('briefs.export', $brief->id) }}">
                     <i class="fa fa-file-pdf"></i>
                     EXPORT For Manger
                 </a>
                 <a class="btn " style="color: white; background-color: #222224; border-radius: 12px"
-                    href="{{ route('brief_desinger.export', $brief->id) }}">
+                    href="{{ route('briefs.export_designer', $brief->id) }}">
                     <i class="fa fa-file-pdf"></i>
                     EXPORT For Designer
                 </a>

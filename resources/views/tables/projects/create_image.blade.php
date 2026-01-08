@@ -36,7 +36,7 @@
                 <i class="bi bi-chevron-right"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('images.create',$project->id ) }}">Add Image to project  {  {{ $project->title }}  }</a>
+                <a href="{{ route('projects.images.create',$project->id ) }}">Add Image to project  {  {{ $project->title }}  }</a>
             </li>
 
         </ul>
@@ -45,7 +45,7 @@
 
     <div class="container">
         <div class="page-inner">
-            <form action="{{ route('images.store', $project->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('projects.images.store', $project->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header">
                     <h1 class="modal-title" id="addImageModalLabel{{ $project->id }}">Add Image to project {  {{ $project->title }} }
@@ -55,8 +55,11 @@
                 <div class="modal-body">
                     <br>
                     <div class="mb-3">
-                    
-                        <input type="file" class="form-control" id="image" name="image" required>
+                        <label for="image" class="form-label">Upload Image</label>
+                        <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image" required>
+                        @error('image')
+                            <span class="text-danger small">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
                

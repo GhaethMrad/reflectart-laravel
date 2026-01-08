@@ -5,22 +5,21 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Message;
-use Illuminate\Support\Facades\Mail;
+use App\Http\Requests\StoreMessageRequest;
 
 
 class MessageController extends Controller
 {
-    public function send(Request $request)
+    public function send(StoreMessageRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
-        Message::create($validated);
-        
-        return response()->json(['message' => 'Contact request sent successfully!'], 200);
+        $message = Message::create($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Contact request sent successfully!',
+            'data' => $message
+        ], 201);
     }
 }
